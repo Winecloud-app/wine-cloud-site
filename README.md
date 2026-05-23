@@ -33,6 +33,6 @@ The brand tokens (slate-blue background `#252B3B`, gold `#c4963a`, cream
 - Effective date on `/privacy/`: 2 May 2026.
 - Support email: `Support@winecloud.co.uk` (display capitalisation; SMTP is
   case-insensitive).
-- Data controller: Kris Cattaneo, individual sole trader based in York,
-  United Kingdom. Apple Developer enrollment is Individual under the same
-  identity.
+- Data controller: Wine Cloud, operated from the United Kingdom. The Apple
+  Developer enrollment behind the app is held by an Individual sole trader,
+  but is not surfaced publicly on this site.
