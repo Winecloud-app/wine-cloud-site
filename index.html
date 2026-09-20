@@ -1,112 +1,624 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <title>Wine Cloud — The sommelier in your pocket</title>
-    <meta
-      name="description"
-      content="Wine Cloud is a free iOS app. Three considered pairings for any dish, bottle, or occasion. No account, no tracking."
-    />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#252b3b" />
-    <link rel="stylesheet" href="_shared.css" />
-    <style>
-      .hero {
-        text-align: center;
-        padding: 24px 0 8px;
-      }
-      .tagline {
-        font-family: Georgia, serif;
-        font-size: 22px;
-        color: var(--cream);
-        margin: 0 0 32px;
-      }
-      .modes {
-        display: flex;
-        justify-content: center;
-        gap: 18px;
-        margin: 24px 0 40px;
-        flex-wrap: wrap;
-      }
-      .mode {
-        font-family: -apple-system, BlinkMacSystemFont, "Inter",
-          "Helvetica Neue", Arial, sans-serif;
-        font-size: 12px;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: var(--gold);
-        border: 1px solid rgba(196, 150, 58, 0.4);
-        padding: 8px 16px;
-        border-radius: 999px;
-      }
-      .links {
-        display: flex;
-        gap: 24px;
-        justify-content: center;
-        margin: 32px 0 8px;
-        flex-wrap: wrap;
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <header class="brand">
-        <div class="mark"><strong>Wine</strong> Cloud</div>
-        <div class="eyebrow">The sommelier in your pocket</div>
-      </header>
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wine Cloud — the sommelier in your pocket</title>
+<meta name="description" content="Wine Cloud is a free iOS app that pairs wine with food. Tell it the dish, the bottle or the occasion and three considered pairings come back, each with the reason it works in one line. Free on the App Store.">
+<meta property="og:title" content="Wine Cloud — the sommelier in your pocket">
+<meta property="og:description" content="Tell it the dish, the bottle or the occasion. Three considered pairings come back, each with the reason it works in one line. Free on the App Store.">
+<meta property="og:image" content="https://winecloud.co.uk/assets/og-card.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://winecloud.co.uk/">
+<meta property="og:site_name" content="Wine Cloud">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#252b3b">
+<link rel="canonical" href="https://winecloud.co.uk/">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Wine Cloud",
+  "operatingSystem": "iOS",
+  "applicationCategory": "Food & Drink",
+  "description": "A sommelier in your pocket — three considered wine pairings, in seconds, for any dish, bottle or occasion.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+  "url": "https://winecloud.co.uk/",
+  "installUrl": "https://apps.apple.com/gb/app/wine-cloud/id6766745302",
+  "author": { "@type": "Organization", "name": "WINECLUB LTD" }
+}
+</script>
+<style>
+  :root{
+    --bg:#252b3b;
+    --surface:#2e3548;
+    --gold:#c4963a;
+    --cream:#f5f0e6;
+    --text:#f5f0e6;
+    --muted:#b8b6ad;
+    --border:rgba(245,240,230,0.12);
+    --dot-gold:#dbb462;
+    --dot-green:#82cfa4;
+    --dot-blue:#6db4da;
+    --serif:Georgia,'Times New Roman',Times,serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{overflow-x:clip}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--serif);
+    line-height:1.65;
+    overflow-x:clip;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto}
+  a{color:var(--cream)}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  ::selection{background:rgba(196,150,58,.35)}
 
-      <div class="hero">
-        <h1>Three pairings. One tap.</h1>
-        <p class="tagline">Discover your perfect pairing.</p>
+  .skip{
+    position:absolute;left:-9999px;top:0;
+    font-family:var(--sans);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+    background:var(--surface);color:var(--cream);padding:.7rem 1.2rem;
+  }
+  .skip:focus{left:12px;top:12px;z-index:10}
 
-        <div class="modes">
-          <span class="mode">Food → Wine</span>
-          <span class="mode">Wine → Food</span>
-          <span class="mode">Event → Wines</span>
+  .wrap{max-width:1120px;margin-inline:auto;padding-inline:clamp(18px,4vw,44px)}
+
+  /* ——— letterspaced micro labels (the app motif) ——— */
+  .micro{
+    font-family:var(--sans);
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+  }
+  .micro.gold{color:var(--gold)}
+  .micro.muted{color:var(--muted)}
+
+  /* ——— header ——— */
+  header.site{
+    padding:1.4rem 0 1.2rem;
+  }
+  .site-row{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:.8rem;text-decoration:none}
+  .brand img{width:34px;height:34px;border-radius:8px;display:block}
+  .brand .name{font-family:var(--serif);font-size:1.25rem;color:var(--cream);letter-spacing:.01em}
+  .head-dl{
+    color:var(--gold);text-decoration:none;
+    border:1px solid rgba(196,150,58,.4);
+    padding:.55rem 1rem;
+    transition:background .15s ease;
+    white-space:nowrap;
+  }
+  .head-dl:hover{background:rgba(196,150,58,.12)}
+
+  /* ——— the card frame (double rule, like a printed tasting card) ——— */
+  .card-frame{
+    max-width:1120px;
+    margin:0 auto 2.5rem;
+    width:calc(100% - clamp(20px,5vw,56px));
+    border:1px solid var(--border);
+    outline:1px solid var(--border);
+    outline-offset:5px;
+  }
+
+  section{padding:clamp(3.2rem,7vw,5.5rem) 0}
+  .sec-head{text-align:center;max-width:640px;margin-inline:auto}
+  .sec-head .micro{display:block;margin-bottom:1rem}
+  h1,h2,h3{font-weight:400;color:var(--cream)}
+  h1,h2{text-wrap:balance}
+  .nw{white-space:nowrap}
+  h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.2}
+  .sec-head p{color:var(--muted);margin-top:1rem;font-size:1.02rem}
+
+  /* ornamental divider between sections */
+  .orn{
+    display:flex;align-items:center;gap:1.2rem;
+    max-width:520px;margin-inline:auto;
+    padding-inline:clamp(18px,4vw,44px);
+  }
+  .orn::before,.orn::after{content:"";flex:1;height:1px;background:var(--border)}
+  .orn span{color:var(--gold);letter-spacing:.7em;text-indent:.7em;font-size:.85rem;white-space:nowrap}
+
+  /* ——— hero ——— */
+  .hero{padding-top:clamp(3rem,6vw,4.5rem)}
+  .hero-grid{
+    display:grid;grid-template-columns:1.15fr .85fr;
+    gap:clamp(2.5rem,5vw,4.5rem);align-items:center;
+  }
+  .hero .micro.gold{display:block;margin-bottom:1.4rem}
+  h1{
+    font-size:clamp(2.5rem,5.6vw,4.1rem);
+    line-height:1.08;
+    letter-spacing:-.005em;
+  }
+  .hero .lede{
+    margin-top:1.5rem;
+    color:var(--muted);
+    font-size:clamp(1.02rem,1.5vw,1.14rem);
+    max-width:34em;
+  }
+  .hero .lede strong{color:var(--cream);font-weight:400}
+  .cta-row{
+    display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;
+    margin-top:2.2rem;
+  }
+  .btn{
+    display:inline-block;
+    font-family:var(--sans);font-size:.76rem;font-weight:600;
+    letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold);text-decoration:none;
+    border:1px solid var(--gold);
+    padding:1.05rem 1.7rem;
+    transition:background .15s ease;
+  }
+  .btn:hover{background:rgba(196,150,58,.12)}
+  .store-badge{display:inline-block;line-height:0}
+  .store-badge img{height:54px;width:auto;display:block}
+  .cta-note{margin-top:1.3rem}
+  .cta-note .micro{letter-spacing:.2em}
+  .cta-note .micro span{white-space:nowrap}
+
+  /* ——— phone bezel ——— */
+  .phone{
+    position:relative;
+    width:min(300px,80vw);
+    border-radius:46px;
+    background:#10131d;
+    padding:10px;
+    box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(245,240,230,.07);
+  }
+  .phone::after{
+    content:"";
+    position:absolute;top:21px;left:50%;transform:translateX(-50%);
+    width:84px;height:24px;border-radius:13px;background:#10131d;
+  }
+  .phone img{display:block;width:100%;border-radius:36px}
+  .phone.small{width:min(230px,72vw)}
+  .phone.small{border-radius:38px;padding:8px}
+  .phone.small::after{top:17px;width:66px;height:19px;border-radius:10px}
+  .phone.small img{border-radius:30px}
+  .hero-phone{justify-self:center}
+
+  /* ——— courses (how it works) ——— */
+  .courses{max-width:760px;margin:3rem auto 0;list-style:none}
+  .course{
+    display:grid;grid-template-columns:4.5rem 1fr;
+    gap:clamp(1rem,3vw,2.2rem);
+    padding:2rem 0;
+    border-top:1px solid var(--border);
+  }
+  .course:first-child{border-top:0}
+  .course .num{
+    font-family:var(--serif);
+    font-size:1.9rem;color:var(--gold);
+    line-height:1.15;font-style:italic;
+  }
+  .course h3{font-size:clamp(1.25rem,2.4vw,1.55rem);margin-bottom:.5rem}
+  .course p{color:var(--muted);max-width:36em}
+
+  /* ——— worked example ——— */
+  .example-grid{
+    display:grid;grid-template-columns:1.08fr .92fr;
+    gap:clamp(2.5rem,5vw,4rem);
+    align-items:center;margin-top:3rem;
+  }
+  .tasting-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    padding:clamp(1.5rem,3.5vw,2.6rem);
+  }
+  .tc-head .micro{display:block;margin-bottom:.7rem}
+  .tc-dish{font-size:clamp(1.7rem,3vw,2.1rem);color:var(--cream)}
+  .tc-wait{
+    display:flex;align-items:center;gap:1rem;
+    margin:1.6rem 0 .4rem;
+  }
+  .tc-wait::before,.tc-wait::after{content:"";flex:1;height:1px;background:var(--border)}
+  .tc-wait em{color:var(--muted);font-size:.95rem;white-space:nowrap}
+  .res{padding:1.5rem 0 1.3rem;border-top:1px solid var(--border)}
+  .res:first-of-type{border-top:0}
+  .res .rank{display:flex;align-items:center;gap:.7rem;margin-bottom:.55rem}
+  .res .rank .n{font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.24em;color:var(--gold)}
+  .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .dot.g{background:var(--dot-gold)}
+  .dot.e{background:var(--dot-green)}
+  .dot.b{background:var(--dot-blue)}
+  .res .rank .grade{font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+  .res h3{font-size:clamp(1.45rem,2.6vw,1.8rem);margin-bottom:.35rem}
+  .res .meta{
+    font-family:var(--sans);font-size:.76rem;font-weight:500;
+    letter-spacing:.14em;color:var(--gold);
+    margin-bottom:.7rem;
+  }
+  .res .why{
+    font-family:var(--sans);font-size:.95rem;line-height:1.6;
+    color:rgba(245,240,230,.86);max-width:34em;
+  }
+  .res .acts{
+    margin-top:.9rem;
+    font-family:var(--sans);font-size:.68rem;font-weight:600;
+    letter-spacing:.24em;text-transform:uppercase;
+    color:var(--gold);
+  }
+  .example-shot{justify-self:center;text-align:center}
+  .example-shot figcaption{
+    margin-top:1.3rem;color:var(--muted);
+    font-style:italic;font-size:.95rem;
+  }
+
+  /* ——— modes ——— */
+  .modes{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:1.6rem;
+    margin-top:3rem;
+  }
+  .mode{text-align:center;padding-inline:clamp(0rem,2.5vw,2.4rem);display:flex;flex-direction:column}
+  .mode + .mode{border-left:1px solid var(--border)}
+  .mode h3{font-size:clamp(1.3rem,2.4vw,1.6rem)}
+  .mode .inputs{
+    display:block;margin:.8rem 0 1rem;
+    font-family:var(--sans);font-size:.68rem;font-weight:600;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+  }
+  .mode p{color:var(--muted);font-size:.98rem;max-width:26em;margin-inline:auto}
+  .mode .phone{margin:2.2rem auto 0;margin-top:auto}
+  .mode p{margin-bottom:2.2rem}
+
+  /* ——— the particulars (house notes) ——— */
+  .plist{
+    max-width:620px;margin:3rem auto 0;
+    background:var(--surface);
+    border:1px solid var(--border);
+    padding:clamp(1.4rem,3.5vw,2.4rem);
+  }
+  .plist .row{
+    display:flex;align-items:baseline;gap:.8rem;
+    padding:.85rem 0;
+  }
+  .plist .row .k{color:var(--cream);font-size:1.02rem;white-space:nowrap}
+  .plist .row .lead{flex:1;border-bottom:1px dotted rgba(245,240,230,.28);transform:translateY(-4px);min-width:2rem}
+  .plist .row .v{
+    font-family:var(--sans);font-size:.7rem;font-weight:600;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+    text-align:right;
+  }
+  .plist .row .v.gold{color:var(--gold)}
+  .plist .row .v .dot{display:inline-block;width:7px;height:7px;vertical-align:baseline;margin-right:.35rem}
+  .plist .row .v span{white-space:nowrap}
+  .notes{max-width:620px;margin:2rem auto 0;text-align:center}
+  .note{
+    font-style:italic;font-size:1.06rem;color:rgba(245,240,230,.92);
+  }
+  .note a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+
+  /* ——— about / from the trade ——— */
+  .about{max-width:640px;margin-inline:auto;text-align:center}
+  .about p{color:var(--muted);margin-top:1.2rem;font-size:1.05rem}
+  .about p strong{color:var(--cream);font-weight:400}
+  .tailpiece{
+    display:block;margin:2.8rem auto 0;
+    height:84px;width:auto;
+    filter:invert(88%) sepia(28%) saturate(55%);
+    opacity:.32;
+  }
+
+  /* ——— final cta ——— */
+  .fin{text-align:center}
+  .fin h2{font-size:clamp(1.9rem,4vw,2.7rem)}
+  .fin .cta-row{justify-content:center}
+  .fin p.sub{color:var(--muted);margin-top:1rem;max-width:34em;margin-inline:auto}
+  .fin p.sub a{color:var(--gold)}
+
+  /* ——— footer ——— */
+  footer.site{
+    padding:2.8rem 0 3.4rem;
+  }
+  .foot-row{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:1.4rem;flex-wrap:wrap;
+    padding-bottom:1.8rem;margin-bottom:1.8rem;
+    border-bottom:1px solid var(--border);
+  }
+  .foot-nav{display:flex;gap:clamp(1.2rem,3vw,2.4rem);flex-wrap:wrap}
+  .foot-nav a{
+    font-family:var(--sans);font-size:.7rem;font-weight:600;
+    letter-spacing:.2em;text-transform:uppercase;
+    color:var(--muted);text-decoration:none;
+  }
+  .foot-nav a:hover{color:var(--gold)}
+  .legal{color:var(--muted);font-size:.86rem;max-width:56em}
+  .legal a{color:var(--muted)}
+  .legal a:hover{color:var(--gold)}
+
+  /* ——— responsive ——— */
+  @media (max-width:920px){
+    .hero-grid,.example-grid{grid-template-columns:1fr}
+    .hero-phone{margin-top:.5rem}
+    .modes{grid-template-columns:1fr;gap:0}
+    .mode{padding:2.4rem 0}
+    .mode + .mode{border-left:0;border-top:1px solid var(--border)}
+    .mode:first-child{padding-top:0}
+    .mode:last-child{padding-bottom:0}
+  }
+  @media (max-width:400px){
+    .cta-row .btn{letter-spacing:.16em;padding:1rem 1.2rem}
+  }
+  @media (max-width:560px){
+    .course{grid-template-columns:2.9rem 1fr}
+    .course .num{font-size:1.5rem}
+    .cta-row .btn{width:100%;text-align:center}
+    .cta-row .store-badge{margin-inline:auto}
+    .fin .cta-row .btn{width:auto}
+    .plist .row{flex-wrap:wrap;row-gap:.3rem}
+    .plist .row .v{text-align:left;flex-basis:100%}
+    .plist .row .lead{min-width:1rem}
+    .foot-row{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap site-row">
+    <span class="brand">
+      <img src="assets/icon.png" alt="" aria-hidden="true" width="34" height="34">
+      <span class="name">Wine Cloud</span>
+    </span>
+    <a class="micro head-dl" href="https://apps.apple.com/gb/app/wine-cloud/id6766745302">Download · Free</a>
+  </div>
+</header>
+
+<main id="main" class="card-frame">
+
+  <!-- ——— hero ——— -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="micro gold">The sommelier in your pocket</span>
+        <h1>Three pairings.<br>One tap.</h1>
+        <p class="lede">Tell Wine Cloud the dish, the bottle or the occasion. Back come <strong>three considered pairings</strong> — ranked for confidence, each with the reason it works in a single line. <strong>Free on iPhone.</strong></p>
+        <div class="cta-row">
+          <a class="store-badge" href="https://apps.apple.com/gb/app/wine-cloud/id6766745302">
+            <img src="assets/app-store-badge.svg" alt="Download on the App Store" width="162" height="54">
+          </a>
+        </div>
+        <p class="cta-note"><span class="micro muted"><span>No account</span> <span>· No tracking</span> <span>· No upsell</span></span></p>
+      </div>
+      <div class="phone hero-phone">
+        <img src="assets/screens/01-home-food.png" width="660" height="1434"
+             alt="Wine Cloud home screen: a gold wine glass above the serif Wine Cloud wordmark, Food, Wine and Event modes, a Type a Dish field and a gold Find My Wine Pairing button, all on deep navy.">
+      </div>
+    </div>
+  </section>
+
+  <div class="orn" aria-hidden="true"><span>·&nbsp;·&nbsp;·</span></div>
+
+  <!-- ——— how it works ——— -->
+  <section aria-labelledby="h-service">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="micro gold">How it works</span>
+        <h2 id="h-service">Three courses, no waiting.</h2>
+      </div>
+      <ol class="courses">
+        <li class="course">
+          <span class="num" aria-hidden="true">01</span>
+          <div>
+            <h3>Tell us the dish</h3>
+            <p>Type it, scan the menu, or photograph the plate as it lands. Starting from the cellar instead? Give us the bottle — or the occasion — and we&rsquo;ll work the other way round.</p>
+          </div>
+        </li>
+        <li class="course">
+          <span class="num" aria-hidden="true">02</span>
+          <div>
+            <h3>Three pairings appear</h3>
+            <p>Never a shrug, never a lecture. Three considered options, ranked plainly for confidence: Perfect Match, Excellent, Good.</p>
+          </div>
+        </li>
+        <li class="course">
+          <span class="num" aria-hidden="true">03</span>
+          <div>
+            <h3>The reason, in one line</h3>
+            <p>Every wine arrives with the <em>why</em> — one plain-English sentence you can repeat at the table with total confidence. Save the ones you like; share the ones you&rsquo;re proud of.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="orn" aria-hidden="true"><span>·&nbsp;·&nbsp;·</span></div>
+
+  <!-- ——— worked example ——— -->
+  <section aria-labelledby="h-example">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="micro gold">Tonight&rsquo;s example</span>
+        <h2 id="h-example">Roast lamb, since you ask.</h2>
+        <p>One dish in, three answers out — set in type below, and served in the app alongside.</p>
+      </div>
+      <div class="example-grid">
+        <div class="tasting-card">
+          <div class="tc-head">
+            <span class="micro muted">You said</span>
+            <p class="tc-dish">Roast lamb</p>
+          </div>
+          <div class="tc-wait" aria-hidden="true"><em>Consulting the cellar&hellip;</em></div>
+
+          <article class="res">
+            <div class="rank"><span class="n">01</span><span class="dot g" aria-hidden="true"></span><span class="grade">Perfect Match</span></div>
+            <h3>Bordeaux Blend</h3>
+            <p class="meta"><span class="nw">Bordeaux, France</span> · <span class="nw">Full-bodied red</span></p>
+            <p class="why">The wine's structure and dark fruit complement lamb's richness while tannins cut through the fat beautifully.</p>
+            <p class="acts" aria-hidden="true">Save&nbsp;&nbsp;·&nbsp;&nbsp;Share</p>
+          </article>
+
+          <article class="res">
+            <div class="rank"><span class="n">02</span><span class="dot e" aria-hidden="true"></span><span class="grade">Excellent</span></div>
+            <h3>Barossa Shiraz</h3>
+            <p class="meta"><span class="nw">Barossa Valley, Australia</span> · <span class="nw">Full-bodied red</span></p>
+            <p class="why">Bold berry flavours and peppery notes echo roasted lamb's char and herbaceous crust with excellent weight.</p>
+            <p class="acts" aria-hidden="true">Save&nbsp;&nbsp;·&nbsp;&nbsp;Share</p>
+          </article>
+
+          <article class="res">
+            <div class="rank"><span class="n">03</span><span class="dot b" aria-hidden="true"></span><span class="grade">Good</span></div>
+            <h3>Côtes du Rhône</h3>
+            <p class="meta"><span class="nw">Rhône Valley, France</span> · <span class="nw">Medium-bodied red</span></p>
+            <p class="why">Medium-bodied with earthy undertones that harmonise with lamb's gamey character without overpowering it.</p>
+            <p class="acts" aria-hidden="true">Save&nbsp;&nbsp;·&nbsp;&nbsp;Share</p>
+          </article>
         </div>
 
-        <p>
-          Wine Cloud is a free iOS app. Tell us the dish, the bottle, or the
-          occasion — and get three considered pairings, with the one-line
-          reason each works.
-        </p>
-        <p>
-          No account. No tracking. No upsell.
-        </p>
+        <figure class="example-shot">
+          <div class="phone">
+            <img src="assets/screens/03-results.png" width="660" height="1434" decoding="async"
+                 alt="Wine Cloud results screen listing three pairings for roast lamb: Bordeaux Blend marked Perfect Match with a gold dot, Barossa Shiraz marked Excellent with a green dot, and Côtes du Rhône marked Good with a blue dot — each with a one-line reason and Save and Share actions.">
+          </div>
+          <figcaption>The same three answers, served in the app.</figcaption>
+        </figure>
       </div>
+    </div>
+  </section>
 
-      <hr />
+  <div class="orn" aria-hidden="true"><span>·&nbsp;·&nbsp;·</span></div>
 
-      <h2>For users</h2>
-      <ul>
-        <li><a href="support/">Support &amp; FAQ</a></li>
-        <li><a href="privacy/">Privacy policy</a></li>
-        <li>
-          Email:
-          <a href="mailto:Support@winecloud.co.uk"
-            >Support@winecloud.co.uk</a
-          >
-        </li>
-      </ul>
+  <!-- ——— three modes ——— -->
+  <section aria-labelledby="h-modes">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="micro gold">Three ways in</span>
+        <h2 id="h-modes">Start wherever you&rsquo;re stuck.</h2>
+      </div>
+      <div class="modes">
+        <div class="mode">
+          <h3>Food&nbsp;&rarr;&nbsp;Wine</h3>
+          <span class="inputs"><span class="nw">Type a dish</span> · <span class="nw">Scan menu</span> · <span class="nw">Photo food</span></span>
+          <p>Dinner&rsquo;s decided; the wine isn&rsquo;t. Wine Cloud reads a restaurant menu, a photograph of the plate, or three words typed at the hob.</p>
+          <div class="phone small">
+            <img src="assets/screens/02-loading.png" width="660" height="1434" decoding="async"
+                 alt="Wine Cloud in Food mode with Roast Lamb typed into the dish field and the button reading Consulting the cellar, with Type a Dish, Scan Menu and Photo Food tabs above.">
+          </div>
+        </div>
+        <div class="mode">
+          <h3>Wine&nbsp;&rarr;&nbsp;Food</h3>
+          <span class="inputs"><span class="nw">Type a wine</span> · <span class="nw">Scan bottle</span></span>
+          <p>A bottle worth building an evening around. Name it — or scan the label — and set the table to suit it.</p>
+          <div class="phone small">
+            <img src="assets/screens/04-wine-tab.png" width="660" height="1434" decoding="async"
+                 alt="Wine Cloud in Wine mode: Type a Wine and Scan Bottle tabs, a field suggesting Barolo, oaked Chardonnay or vintage Champagne, and a gold Find My Food Pairing button.">
+          </div>
+        </div>
+        <div class="mode">
+          <h3>Event&nbsp;&rarr;&nbsp;Wines</h3>
+          <span class="inputs">Your event</span>
+          <p>A garden wedding, Christmas for twelve, a 40th in the back room. Wines chosen to carry the whole occasion.</p>
+          <div class="phone small">
+            <img src="assets/screens/05-event-tab.png" width="660" height="1434" decoding="async"
+                 alt="Wine Cloud in Event mode: a Your Event field suggesting a summer garden wedding, cosy Christmas dinner or 40th birthday party, and a gold Find Wines For My Event button.">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <h2>About</h2>
-      <p>
-        Wine Cloud pairs decades of wine-trade experience with modern AI to
-        give pairing advice that's quick, considered, and genuinely useful.
-      </p>
+  <div class="orn" aria-hidden="true"><span>·&nbsp;·&nbsp;·</span></div>
 
-      <footer>
-        <span>© 2026 Wine Cloud. All rights reserved.</span>
-        <span>
-          <a href="./">Wine Cloud</a> ·
-          <a href="support/">Support</a> ·
-          <a href="privacy/">Privacy</a>
-        </span>
-      </footer>
-    </main>
-  </body>
+  <!-- ——— the particulars ——— -->
+  <section aria-labelledby="h-notes">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="micro gold">House notes</span>
+        <h2 id="h-notes">The small print, proudly large.</h2>
+      </div>
+      <div class="plist">
+        <div class="row">
+          <span class="k">Scan the menu</span><span class="lead" aria-hidden="true"></span>
+          <span class="v"><span>Point it at the list</span></span>
+        </div>
+        <div class="row">
+          <span class="k">Photograph the plate</span><span class="lead" aria-hidden="true"></span>
+          <span class="v"><span>Supper, snapped</span></span>
+        </div>
+        <div class="row">
+          <span class="k">Confidence, rated</span><span class="lead" aria-hidden="true"></span>
+          <span class="v"><span><span class="dot g" aria-hidden="true"></span>Perfect Match</span> <span><span class="dot e" aria-hidden="true"></span>Excellent</span> <span><span class="dot b" aria-hidden="true"></span>Good</span></span>
+        </div>
+        <div class="row">
+          <span class="k">Save &amp; share</span><span class="lead" aria-hidden="true"></span>
+          <span class="v"><span>Keep them, send them on</span></span>
+        </div>
+        <div class="row">
+          <span class="k">Private by design</span><span class="lead" aria-hidden="true"></span>
+          <span class="v"><span>No account</span> · <span>No tracking</span></span>
+        </div>
+        <div class="row">
+          <span class="k">Price</span><span class="lead" aria-hidden="true"></span>
+          <span class="v gold"><span>Free</span></span>
+        </div>
+      </div>
+      <div class="notes">
+        <p class="note">Your dinner is nobody&rsquo;s data — no analytics, no advertising SDKs. It&rsquo;s in the <a href="privacy/">privacy policy</a>, in writing.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="orn" aria-hidden="true"><span>·&nbsp;·&nbsp;·</span></div>
+
+  <!-- ——— from the trade ——— -->
+  <section aria-labelledby="h-trade">
+    <div class="wrap about">
+      <span class="micro gold">From the trade</span>
+      <h2 id="h-trade" style="margin-top:1rem">Made in the wine trade, not the app trade.</h2>
+      <p>Wine Cloud pairs <strong>decades of wine-trade experience</strong> with modern AI to give pairing advice that&rsquo;s quick, considered, and genuinely useful.</p>
+      <p>It&rsquo;s made in Scarborough by WINECLUB&nbsp;LTD — people who&rsquo;ve spent their working lives putting the right bottle on the right table, and who think you deserve that advice at ten to seven on a Tuesday, not only when there&rsquo;s a sommelier in the room.</p>
+      <img class="tailpiece" src="assets/decor/grape_cluster_1.png" alt="" aria-hidden="true" width="190" height="310" decoding="async">
+    </div>
+  </section>
+
+  <div class="orn" aria-hidden="true"><span>·&nbsp;·&nbsp;·</span></div>
+
+  <!-- ——— final cta ——— -->
+  <section class="fin" aria-labelledby="h-fin">
+    <div class="wrap">
+      <span class="micro gold">Free on iPhone</span>
+      <h2 id="h-fin" style="margin-top:1rem">Discover your perfect pairing.</h2>
+      <p class="sub">Wine Cloud is free on the App&nbsp;Store — no account, no tracking, no upsell. Questions, thoughts, requests: <a href="mailto:Support@winecloud.co.uk">Support@winecloud.co.uk</a>.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://apps.apple.com/gb/app/wine-cloud/id6766745302">Download on the App&nbsp;Store</a>
+      </div>
+      <p class="cta-note"><span class="micro muted"><span>Free</span> <span>· Requires iOS&nbsp;15.1 or later</span></span></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-row">
+      <span class="brand">
+        <img src="assets/icon.png" alt="" aria-hidden="true" width="34" height="34">
+        <span class="name">Wine Cloud</span>
+      </span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="https://apps.apple.com/gb/app/wine-cloud/id6766745302">Download</a>
+        <a href="support/">Support &amp; FAQ</a>
+        <a href="privacy/">Privacy policy</a>
+        <a href="company/">Company</a>
+      </nav>
+    </div>
+    <p class="legal">Wine Cloud is made by WINECLUB&nbsp;LTD, registered in England and Wales, company no.&nbsp;14846770. Registered office: Unit&nbsp;1 Betton Business Park, Racecourse Road, East Ayton, Scarborough YO13&nbsp;9HD, United Kingdom. &copy;&nbsp;2026 &middot; <a href="mailto:Support@winecloud.co.uk">Support@winecloud.co.uk</a></p>
+  </div>
+</footer>
+
+</body>
 </html>

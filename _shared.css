@@ -48,6 +48,20 @@ header.brand .mark {
   color: var(--cream);
 }
 
+a.mark {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+}
+
+a.mark img {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: block;
+}
+
 header.brand .mark strong {
   color: var(--gold);
   font-weight: 600;
@@ -163,6 +177,14 @@ footer {
   flex-wrap: wrap;
   gap: 8px 18px;
   justify-content: space-between;
+}
+
+footer .legal {
+  flex-basis: 100%;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 0 4px;
 }
 
 footer a {
