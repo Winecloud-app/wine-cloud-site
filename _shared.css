@@ -62,6 +62,16 @@ a.mark img {
   display: block;
 }
 
+/* Keep "Wine Cloud" on one line on phones; the eyebrow wraps instead. */
+a.mark span {
+  white-space: nowrap;
+}
+
+header.brand .eyebrow {
+  text-align: right;
+  margin-left: 16px;
+}
+
 header.brand .mark strong {
   color: var(--gold);
   font-weight: 600;
